@@ -16,9 +16,71 @@
 
     <link rel="stylesheet" href="./index.html">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
 
-    </script>
+    <style id="bizCustomStyle">
+        /* 컨테이너 좌우 여백을 줄여 카드 박스 넓이 확보 */
+        main.container {
+            max-width: 1380px;
+            padding: 80px 20px 140px !important;
+        }
+
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            align-items: stretch;
+        }
+
+            .business-grid .biz-card {
+                min-width: 0;
+                min-height: 310px;
+                padding: 28px 22px;
+                display: flex;
+                flex-direction: column;
+                box-sizing: border-box;
+            }
+
+            .business-grid .biz-content {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .business-grid .biz-desc {
+                flex: 1;
+                line-height: 1.55;
+            }
+
+        /* 모달 주요기술 항목 간격 촘촘하게 조정 */
+            #modalTech.tech-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+                #modalTech.tech-list li {
+                    position: relative;
+                    padding-left: 16px;
+                    line-height: 1.35 !important;
+                    margin-bottom: 0px !important; /* 더 붙이고 싶으면 0으로 변경 */
+                }
+
+                 #modalTech.tech-list li:last-child {
+                        margin-bottom: 0 !important;
+                    }
+
+        @media (max-width: 1200px) {
+            .business-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .business-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -44,7 +106,7 @@
                             <li><a href="company.html?tab=1">인사말</a></li>
                             <li><a href="company.html?tab=2">회사개요</a></li>
                             <li><a href="company.html?tab=3">연혁</a></li>
-                            <!--<li><a href="company.html?tab=4">CI</a></li>-->
+                            <li><a href="company.html?tab=4">CI</a></li>
                             <li><a href="company.html?tab=5">ESG 경영</a></li>
                             <li><a href="company.html?tab=6">오시는 길</a></li>
                         </ul>
@@ -88,7 +150,7 @@
         </div>
     </section>
 
-    <main class="container" style="padding: 100px 0 150px;">
+    <main class="container">
         <div class="business-grid">
             <div class="biz-card" onclick="openModal('grower')">
                 <div class="icon-box"><i class="fa-solid fa-microchip"></i></div>
@@ -135,6 +197,20 @@
                 </div>
             </div>
 
+            <div class="biz-card" onclick="openModal('ICCU')">
+                <div class="icon-box"><i class="fa-solid fa-car-battery"></i></div>
+                <div class="biz-content">
+                    <h3>EV Electronics</h3>
+                    <p class="biz-sub-blue">현대모비스 ICCU 조립라인(인도향)</p>
+                    <p class="biz-desc">전장부품 조립 및 절연·기밀·유량·방전 등 주요 검사 공정의 제어 및 모니터링 시스템을 구축합니다.</p>
+                    <hr class="card-divider">
+                    <div class="biz-tags">
+                        <span class="tag-box">PLC</span>
+                        <span class="tag-box">HMI</span>
+                        <span class="tag-box">Motion</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </main>
 
@@ -171,13 +247,12 @@
 
                         <section class="info-section no-line">
                             <h4><i class="fa-solid fa-layer-group"></i> 주요기술</h4>
-                            <div id="modalTech" class="tech-list"></div>
+                            <ul id="modalTech" class="tech-list"></ul>
                         </section>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
     </div>
 
     <footer>
@@ -195,162 +270,188 @@
         <div class="copyright">© KWONTECH Co., Ltd. All Rights Reserved.</div>
     </footer>
 
-
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
     <script>
         const bizData = {
-            grower: /* desc : 장비개요 , scope : 제작범위 , tech : 주요기술 */
-            {
-                title: "Grower 장비 제어부",
-                sub: "반도체 / 태양광 폴리실리콘 제조",
-                icon: "fa-microchip", //FontAwesome 아이콘 클래스
-                desc: ["본 장비는 반도체 및 태양광 에너지 부분의 중요부인 폴리실리콘을 이용한", // 배열로 관리하여 줄바꿈 용이
-                    " 잉곳 제조 공정을 담당하는 장비이며, 전장부 설계 및 하드웨어 구성,",
-                    "PLC 프로그램 설계 제어."
-                ],
-                scope: [
-                    "전장부 설계, PLC Program, Touch 작화",
-                    "전장 Panel 설계 제작, 기구부 전장배선",
-                ],
-                tech: [
-                    "Grower 전장부 Hardware 설계 및 제작",
-                    "각 종 계기와의 통신제어(RS-232C, 422, 485...)",
-                    "서보모터를 이용한 속도 및 PID 제어 프로그램",
-                    "전장부 제어 Touch 작화 프로그램(Pro face)"
-                ],
-                /*tech: ["PLC", "HMI", "SCADA", "Motion Control"],*/
-                images: ["./business.image/01.png"]
-            },
-            exposure:
-            {
-                title: "노광기 제어부",
-                sub: "LCD P8, P9 CF 및 디지털 노광기",
-                icon: "fa-bolt-lightning",
-                desc: ["본 장비는 LG 디스플레이의 노광 공정을 담당하는 장비로 전장부 설계 및",
-                    "하드웨어구성, PRE_Align 및 MASK LIBRARY, ",
-                    " 조명계 PLC 프로그램 설계 제어."
-                ],
-                scope: ["전장부 설계, PLC Program, 전장 Panel 설계 제작, 기구부 전장배선"],
-                tech: ["노광기 전장부 Hardware 설계 및 제작",
-                    "노광기 투입전 PRE-Align 장치 전장부 설계 및 제어",
-                    "엣지센서를 이용한 Align Data 산출 프로그램 (RS232)",
-                    "서보모터를 이용한 Align 위치제어 프로그램",
-                    "전장부 제어 Touch 작화 프로그램(미쓰비시GOT)",
-                    "GLASS LOAD/UNLOAD Robot 제어프로그램(산교로봇)",
-                    "MASK LIBRARY 전장부 하드웨어 설계 및 제작",
-                    "MASK 센터링 장치 제어 프로그램",
-                    "MASK ID READ 장치 프로그램 (RS232)",
-                    "LIBRARY 제어 프로그램",
-                    "MASK LOAD/UNLOAD Robot 프로그램 (야스카와)",
-                    "상위 장치와 LINK 제어 (각종 통신제어)",
-                    "25KW의 수은등 점등 및 전력 제어 (RS232)"
-                ],
-                images: ["./business.image/02.png"]
-            },
-            pecvd:
-            {
-                title: "PECVD, ALD, OC1 장비 제어부",
-                sub: "태양광 솔라 모듈 제조",
-                icon: "fa-industry",
-                desc: ["본 장비는 태양광 에너지 부분의 중요부인 빛을 전기에너지로 변환하는,",
-                    " 솔라 모듈 제조 공정을 담당하는 장비인 PECVD & ALD 공정 장비의 ",
-                    " 전장부 설계 및 하드웨어 구성, PLC 프로그램 설계 제어."],
-                scope: ["전장부 설계, PLC Program, Touch",
-                    "전장 Panel 설계 제작, 기구부 전장배선"
-                ],
-                tech: ["PLC Software, 전장 Hardware 설계 및 제작",
-                    "각 종 계기와의 통신제어 (RS-232C, 422, 485...)",
-                    "서보모터를 이용한 Tray 속도, 램프 히터 PID 제어",
-                    "진공 물류 및 온도, 공정, HMI 관련 제어 프로그램"
-                ],
-                images: ["./business.image/03.png"]
-            },
+        grower: /* desc : 장비개요 , scope : 제작범위 , tech : 주요기술 */
+        {
+        title: "Grower 장비 제어부",
+        sub: "반도체 / 태양광 폴리실리콘 제조",
+        icon: "fa-microchip",
+        desc: [
+        "본 장비는 반도체 및 태양광 에너지 부분의 중요부인 폴리실리콘을 이용한",
+        " 잉곳 제조 공정을 담당하는 장비이며, 전장부 설계 및 하드웨어 구성,",
+        "PLC 프로그램 설계 제어."
+        ],
+        scope: [
+        "전장부 설계, PLC Program, Touch 작화",
+        "전장 Panel 설계 제작, 기구부 전장배선"
+        ],
+        tech: [
+        "Grower 전장부 Hardware 설계 및 제작",
+        "각 종 계기와의 통신제어(RS-232C, 422, 485...)",
+        "서보모터를 이용한 속도 및 PID 제어 프로그램",
+        "전장부 제어 Touch 작화 프로그램(Pro face)"
+        ],
+        images: ["./business.image/01.png"]
+        },
+        exposure:
+        {
+        title: "노광기 제어부",
+        sub: "LCD P8, P9 CF 및 디지털 노광기",
+        icon: "fa-bolt-lightning",
+        desc: [
+        "본 장비는 LG 디스플레이의 노광 공정을 담당하는 장비로 전장부 설계 및",
+        "하드웨어구성, PRE_Align 및 MASK LIBRARY, ",
+        " 조명계 PLC 프로그램 설계 제어."
+        ],
+        scope: ["전장부 설계, PLC Program, 전장 Panel 설계 제작, 기구부 전장배선"],
+        tech: [
+        "노광기 전장부 Hardware 설계 및 제작",
+        "노광기 투입전 PRE-Align 장치 전장부 설계 및 제어",
+        "엣지센서를 이용한 Align Data 산출 프로그램 (RS232)",
+        "서보모터를 이용한 Align 위치제어 프로그램",
+        "전장부 제어 Touch 작화 프로그램(미쓰비시GOT)",
+        "GLASS LOAD/UNLOAD Robot 제어프로그램(산교로봇)",
+        "MASK LIBRARY 전장부 하드웨어 설계 및 제작",
+        "MASK 센터링 장치 제어 프로그램",
+        "MASK ID READ 장치 프로그램 (RS232)",
+        "LIBRARY 제어 프로그램",
+        "MASK LOAD/UNLOAD Robot 프로그램 (야스카와)",
+        "상위 장치와 LINK 제어 (각종 통신제어)",
+        "25KW의 수은등 점등 및 전력 제어 (RS232)"
+        ],
+        images: ["./business.image/02.png"]
+        },
+        pecvd:
+        {
+        title: "PECVD, ALD, OC1 장비 제어부",
+        sub: "태양광 솔라 모듈 제조",
+        icon: "fa-industry",
+        desc: [
+        "본 장비는 태양광 에너지 부분의 중요부인 빛을 전기에너지로 변환하는,",
+        " 솔라 모듈 제조 공정을 담당하는 장비인 PECVD & ALD 공정 장비의 ",
+        " 전장부 설계 및 하드웨어 구성, PLC 프로그램 설계 제어."
+        ],
+        scope: [
+        "전장부 설계, PLC Program, Touch",
+        "전장 Panel 설계 제작, 기구부 전장배선"
+        ],
+        tech: [
+        "PLC Software, 전장 Hardware 설계 및 제작",
+        "각 종 계기와의 통신제어 (RS-232C, 422, 485...)",
+        "서보모터를 이용한 Tray 속도, 램프 히터 PID 제어",
+        "진공 물류 및 온도, 공정, HMI 관련 제어 프로그램"
+        ],
+        images: ["./business.image/03.png"]
+        },
+        ICCU:
+        {
+        title: "ICCU 조립라인",
+        sub: "현대모비스 (인도향 SX3)",
+        icon: "fa-car-battery",
+        desc: [
+        " 본 라인은 현대모비스의 ICCU 조립 및 주요 검사 공정을 담당하는,",
+        " 라인으로 전장부 설계 및 하드웨어 구성, PLC 제어 프로그램 및",
+        " Touch(HMI) 작화를 수행했습니다."
+        ],
+        scope: [
+        "전장부 설계, PLC Program, Touch 작화",
+        "전장 Panel 설계 제작, 기구부 전장배선"
+        ],
+        tech: [
+        "ICCU 조립 및 물류·건조 버퍼 공정 제어 프로그램",
+        "절연저항·OBC 방전·기밀/유량·핀휨 검사 공정 제어 및 연동",
+        "서보모터 위치·속도·부하 제어 및 인버터 운전 제어",
+        "바코드·RFID·비전 연동 및 모델·차종/공정 레시피 관리",
+        "CC-Link·통신 상태 및 Safety(도어·라이트커튼·EMS) 모니터링",
+        "전장부 제어 Touch 작화 프로그램(Pro-face, 한/영 전환 지원)"
+        ],
+        images: ["./business.image/ICCU.png"]
+        }
         };
 
         /* ==========================================
-            MODAL CONTROL(모달 제어 로직)
-            ========================================== */
+        MODAL CONTROL(모달 제어 로직)
+        ========================================== */
         function openModal(id) {
-            const data = bizData[id];
-            if (!data) return;
+        const data = bizData[id];
+        if (!data) return;
 
-            document.getElementById('modalTitle').innerText = data.title;
-            document.getElementById('modalSubTitle').innerText = data.sub;
-            document.getElementById('modalMainDesc').innerHTML = data.desc.join('<br>');
-            document.getElementById('modalIcon').className = `fa-solid ${data.icon}`;
+        document.getElementById('modalTitle').innerText = data.title;
+        document.getElementById('modalSubTitle').innerText = data.sub;
+        document.getElementById('modalMainDesc').innerHTML = data.desc.join('<br>');
+        document.getElementById('modalIcon').className = `fa-solid ${data.icon}`;
 
-            const gallery = document.getElementById('modalGallery');
-            gallery.className = "modal-gallery-side";
-            gallery.innerHTML = data.images.map(src => `
-            <div class="image-box">
-                <img src="${src}" alt="장비이미지">
-            </div>
+        const gallery = document.getElementById('modalGallery');
+        gallery.className = "modal-gallery-side";
+        gallery.innerHTML = data.images.map(src => `
+        <div class="image-box">
+        <img src="${src}" alt="장비이미지">
+        </div>
         `).join('');
 
-            document.getElementById('modalScope').innerHTML = data.scope.map(s => `<li>${s}</li>`).join('');
-            document.getElementById('modalTech').innerHTML = data.tech.map(t => `<li>${t}</li>`).join('');
+        document.getElementById('modalScope').innerHTML = data.scope.map(s => `<li>${s}</li>`).join('');
+        document.getElementById('modalTech').innerHTML = data.tech.map(t => `<li>${t}</li>`).join('');
 
-            document.getElementById('bizModal').style.display = 'block';
-            document.body.style.overflow = 'hidden'; // 뒷배경 고정
+        document.getElementById('bizModal').style.display = 'block';
+        document.body.style.overflow = 'hidden';
         }
 
         function closeModal() {
-            document.getElementById('bizModal').style.display = 'none';
-            document.body.style.overflow = 'unset'; // 고정 해제
+        document.getElementById('bizModal').style.display = 'none';
+        document.body.style.overflow = 'unset';
         }
 
         // 모달 바깥쪽 클릭 시 닫기
         window.onclick = function (event) {
-            const modal = document.getElementById('bizModal');
-            if (event.target == modal) {
-                closeModal();
-            }
+        const modal = document.getElementById('bizModal');
+        if (event.target == modal) {
+        closeModal();
+        }
         }
 
         /* ==========================================
-           MENU & SWIPER CONTROL
+        MENU & SWIPER CONTROL
         ========================================== */
         document.addEventListener('DOMContentLoaded', function () {
-            // 1. 슬라이더 실행 (사업분야에 슬라이더가 있을 때만 실행)
-            const swiperCheck = document.querySelector('.mySwiper');
-            if (swiperCheck) {
-                var swiper = new Swiper(".mySwiper", {
-                    loop: true,
-                    speed: 2000,
-                    autoplay: { delay: 3000, disableOnInteraction: false },
-                    pagination: { el: ".swiper-pagination", clickable: true },
-                });
-            }
+        const swiperCheck = document.querySelector('.mySwiper');
+        if (swiperCheck) {
+        var swiper = new Swiper(".mySwiper", {
+        loop: true,
+        speed: 2000,
+        autoplay: { delay: 3000, disableOnInteraction: false },
+        pagination: { el: ".swiper-pagination", clickable: true },
+        });
+        }
 
-            // 2. 모바일 메뉴 제어
-            const menuBtn = document.querySelector('.mobile-menu-btn');
-            const gnb = document.querySelector('.gnb');
-            const closeBtn = document.querySelector('.close-menu');
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const gnb = document.querySelector('.gnb');
+        const closeBtn = document.querySelector('.close-menu');
 
-            if (menuBtn && gnb) {
-                menuBtn.addEventListener('click', function () {
-                    gnb.classList.add('active');
-                });
-            }
+        if (menuBtn && gnb) {
+        menuBtn.addEventListener('click', function () {
+        gnb.classList.add('active');
+        });
+        }
 
-            if (closeBtn && gnb) {
-                closeBtn.addEventListener('click', function () {
-                    gnb.classList.remove('active');
-                });
-            }
+        if (closeBtn && gnb) {
+        closeBtn.addEventListener('click', function () {
+        gnb.classList.remove('active');
+        });
+        }
 
-            // 3. 모바일 서브메뉴 아코디언
-            const menuItemsWithSub = document.querySelectorAll('.menu-item.has-sub');
-            menuItemsWithSub.forEach(item => {
-                const mainLink = item.querySelector('a');
-                mainLink.addEventListener('click', function (e) {
-                    if (window.innerWidth <= 768) {
-                        e.preventDefault();
-                        item.classList.toggle('open');
-                    }
-                });
-            });
+        const menuItemsWithSub = document.querySelectorAll('.menu-item.has-sub');
+        menuItemsWithSub.forEach(item => {
+        const mainLink = item.querySelector('a');
+        mainLink.addEventListener('click', function (e) {
+        if (window.innerWidth <= 768) {
+        e.preventDefault();
+        item.classList.toggle('open');
+        }
+        });
+        });
         });
     </script>
 </body>
