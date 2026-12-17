@@ -89,28 +89,31 @@
     
     <header>
         <div class="container nav-container">
-            <h1 class="logo"><a href="index.html"><img src="./logo/logo.png" alt="케이원 텍"></a></h1>
+    <h1 class="logo"><a href="./index.html"><img src="./logo/logo.png" alt="케이원 텍"></a></h1>
 
-            <div class="m-menu-btn">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+    <!-- 모바일 버전 mobile-menu-btn -->
+    <div class="mobile-menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
 
-            <nav class="gnb-wrapper">
-                <div class="m-close-btn">&times;</div>
+    <nav>
+        <ul class="gnb">
+            <li class="close-menu"></li>
 
-                <ul class="gnb">
-                    <li class="menu-item">
-                        <a href="company.html">회사소개</a>
-                        <ul class="submenu">
-                            <li><a href="company.html?tab=1">인사말</a></li>
-                            <li><a href="company.html?tab=2">회사개요</a></li>
-                            <li><a href="company.html?tab=3">연혁</a></li>
-                            <li><a href="company.html?tab=4">오시는 길</a></li>
-                            <li><a href="company.html?tab=5">ESG 경영</a></li>
-                        </ul>
-                    </li>
+            <!-- 햄버거 메뉴 -->
+            <li class="menu-item has-sub">
+                <a href="company.html">회사소개</a>
+                <ul class="submenu">
+                    <li><a href="company.html?tab=1">인사말</a></li>
+                    <li><a href="company.html?tab=2">회사개요</a></li>
+                    <li><a href="company.html?tab=3">연혁</a></li>
+                    <!-- <li><a href="company.html?tab=4">CI</a></li> -->
+                    <li><a href="company.html?tab=5">ESG 경영</a></li>
+                    <li><a href="company.html?tab=6">오시는 길</a></li>
+                </ul>
+            </li>
 
                     <li class="menu-item">
                         <a href="business.html">사업분야</a>
